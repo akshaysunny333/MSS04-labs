@@ -32,12 +32,9 @@ class Perceptron:
             print("-" * 22)
 
     def plot_boundary(self, X, Y, title="Perceptron Decision Boundary"):
-        if self.n_inputs != 2:
-            raise ValueError("plot_boundary only supports 2 inputs.")
-
-        x1_grid = np.linspace(-0.5, 1.5, 100)
-        x2_grid = np.linspace(-0.5, 1.5, 100)
-        XX1, XX2 = np.meshgrid(x1_grid, x2_grid)
+        x1 = np.linspace(-0.5, 1.5, 100)
+        x2 = np.linspace(-0.5, 1.5, 100)
+        XX1, XX2 = np.meshgrid(x1, x2)
 
         Z = (self.weights[0] * XX1 + self.weights[1] * XX2 + self.bias >= 0).astype(int)
 
@@ -68,4 +65,4 @@ print(f"Initial predictions: {P.out(X)}")
 P.learn(X, Y_OR, eta=0.1, epochs=10)
 print(f"Learned weights: {P.weights}, Learned bias: {P.bias}")
 
-P.plot_boundary(X, Y_OR, title="OR Gate Decision Boundary")
+P.plot_boundary(X, Y_OR)
